@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Kitchen_Recipes_App.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Kitchen_Recipes_App.Controllers
 {
@@ -22,6 +23,7 @@ namespace Kitchen_Recipes_App.Controllers
 
         // GET: api/Recipes
         [HttpGet]
+        [Authorize] // Solo usuarios autenticados pueden ver recetas
         public async Task<ActionResult<IEnumerable<Recipe>>> GetRecipes(
             [FromQuery] int page = 1,
             [FromQuery] int size = 10)
@@ -42,6 +44,7 @@ namespace Kitchen_Recipes_App.Controllers
 
         // GET: api/Recipes/5
         [HttpGet("{id:int}")]
+        [Authorize] // Solo usuarios autenticados pueden ver recetas
         public async Task<ActionResult<Recipe>> GetRecipe(int id)
         {
             var recipe = await _context.Recipes
@@ -52,9 +55,9 @@ namespace Kitchen_Recipes_App.Controllers
             return recipe is null ? NotFound() : Ok(recipe);
         }
 
-
         // PUT: api/Recipes/5
         [HttpPut("{id:int}")]
+        [Authorize(Roles = "Admin")] // Solo administradores pueden modificar
         public async Task<IActionResult> PutRecipe(int id, [FromBody] Recipe body)
         {
             if (id != body.id) return BadRequest("El id de la ruta no coincide con el del cuerpo.");
@@ -81,9 +84,9 @@ namespace Kitchen_Recipes_App.Controllers
             return NoContent();
         }
 
-
         // POST: api/Recipes
         [HttpPost]
+        [Authorize(Roles = "Admin")] // Solo administradores pueden crear
         public async Task<ActionResult<Recipe>> PostRecipe([FromBody] Recipe body)
         {
             var entity = new Recipe
@@ -99,9 +102,9 @@ namespace Kitchen_Recipes_App.Controllers
             return CreatedAtAction(nameof(GetRecipe), new { id = entity.id }, entity);
         }
 
-
         // DELETE: api/Recipes/5
         [HttpDelete("{id:int}")]
+        [Authorize(Roles = "Admin")] // Solo administradores pueden eliminar
         public async Task<IActionResult> DeleteRecipe(int id)
         {
             var entity = await _context.Recipes.FindAsync(id);
