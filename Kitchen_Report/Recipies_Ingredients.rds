@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RptDataSource xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Name="Recipies_Ingredients">
+  <ConnectionProperties>
+    <Extension>SQL</Extension>
+    <ConnectString>Data Source=DELL-DE-OSCAR;Initial Catalog=KitchenRecipesDb:TrustServerCertificate=false</ConnectString>
+    <IntegratedSecurity>true</IntegratedSecurity>
+  </ConnectionProperties>
+  <DataSourceID>321a77f6-2a81-4e31-9664-f1fd5d42d676</DataSourceID>
+</RptDataSource>
